@@ -22,8 +22,14 @@ final class DummyFormTypeWithPrivateSetter
     {
         $this->setFormOptionsMerger(new FormOptionsMerger([], 'default', new ConstraintDefinitionFactory()));
 
-        if (!$this->storedMerger instanceof FormOptionsMerger) {
+        if (!$this->stored() instanceof FormOptionsMerger) {
             throw new LogicException('Private setter was not exercised.');
         }
+    }
+
+    /** Read through a getter so that static analysis does not narrow the property after the private setter call. */
+    private function stored(): ?FormOptionsMerger
+    {
+        return $this->storedMerger;
     }
 }
