@@ -5,6 +5,7 @@ This document describes how to upgrade between major versions of Form Kit Bundle
 ## Table of contents
 
 - [Unreleased](#unreleased)
+- [To 2.25.3](#to-2253)
 - [To 2.25.2](#to-2252)
 - [To 2.25.1](#to-2251)
 - [To 2.25.0](#to-2250)
@@ -83,6 +84,14 @@ This document describes how to upgrade between major versions of Form Kit Bundle
   - [1.0.0 (2025-03-03)](#100-2025-03-03)
 
 ## Unreleased
+
+## To 2.25.3
+
+From **2.25.2**:
+
+```bash
+composer update nowo-tech/form-kit-bundle
+```
 
 ## To 2.25.2
 
