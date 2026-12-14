@@ -17,6 +17,7 @@ The bundle is configured under the root key `nowo_form_kit`. Multiple profiles c
   - [nowo-tech widgets supported](#nowo-tech-widgets-supported)
 - [Optional and custom types (type_map)](#optional-and-custom-types-type_map)
 - [Using a specific profile in a form type](#using-a-specific-profile-in-a-form-type)
+- [Runtime settings (REQ-RUNTIME-004)](#runtime-settings-req-runtime-004)
 
 ## Structure
 
@@ -344,3 +345,23 @@ App\Form\MyBootstrapFormType:
 ```
 
 Convention-based keys (label, placeholder, help) are derived from `{form_snake}.{field_snake}.label`, etc., unless you pass `label: false`, `placeholder: false` or `help: false` in the field options — or set the same keys once under `profiles.<name>.defaults` (or `by_form.<form>.defaults`).
+
+## Runtime settings (REQ-RUNTIME-004)
+
+**None DB-capable; every setting is env-only (wiring or a security control), so the bundle has no settings port, no
+Instance Settings section and no `runtime_settings` option.** This is the documentation-only path of REQ-RUNTIME-004
+(rule 6).
+
+The bundle configures form types: profiles, convention keys, `by_form` defaults, form type extensions, accessibility and
+Twig helpers. All of that decides which services, form type extensions and Twig functions exist and what the generated
+form views look like; it is read when the container is built (and cached per form type), so it is wiring, not a tunable
+number or flag that an administrator would change at runtime. The two options that look env-style are security-related:
+
+| Key | Type | Default | Secret | Env-only | Why env-only |
+| --- | --- | --- | --- | --- | --- |
+| `stateless_csrf.token_id` | string | `submit` | no | yes | **security control**: the CSRF token id applied to the listed public form types. It must also be listed in `framework.csrf_protection.stateless_token_ids` (a compile-time framework list), so changing it from the database would silently break or weaken the CSRF check. |
+| `stateless_csrf.register_stateless_token_id` | bool | `true` | no | yes | selects whether the extension prepends the token id to the framework configuration; compile-time wiring of `framework.csrf_protection`. |
+| `stateless_csrf.enabled`, `stateless_csrf.form_types` | bool / list | `false`, `[]` | no | yes | security control and wiring: which form types lose the session-bound token |
+| `default_profile`, `profiles.<name>.*`, `by_form`, `type_map`, `css_framework`, `convention_requires_translation`, `accessibility.*`, `locale_tabs.*`, `twig.*` | mixed | see above | no | yes | selection of form types, profiles and templates (wiring), resolved when the container is built |
+
+The bundle owns no secret and makes no outbound request.
