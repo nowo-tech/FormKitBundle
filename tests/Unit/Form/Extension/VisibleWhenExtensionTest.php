@@ -10,6 +10,7 @@ use LogicException;
 use Nowo\FormKitBundle\Form\Extension\VisibleWhenExtension;
 use Nowo\FormKitBundle\Form\VisibleWhenRules;
 use Nowo\UiKitBundle\Form\VisibleWhen;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use stdClass;
 use Symfony\Component\Form\AbstractType;
@@ -294,9 +295,7 @@ final class VisibleWhenExtensionTest extends TestCase
         yield 'secret not bool' => [['field' => 'a', 'in' => ['x'], 'secret' => 'yes']];
     }
 
-    /**
-     * @dataProvider invalidOptions
-     */
+    #[DataProvider('invalidOptions')]
     public function testInvalidOptionsAreRefused(mixed $option): void
     {
         $this->expectException(InvalidOptionsException::class);
