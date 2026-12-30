@@ -25,7 +25,7 @@ Hosts need a small searchable picker for a few dozen server-rendered options (e.
 | target | `option` | One option: `data-value` (required to be selectable), optional `data-label` (written into `query`; default trimmed text) and `data-search` (filter haystack; default text) |
 | target | `empty` (optional) | Shown when no option matches |
 | value | `open` (`Boolean`, `false`) | List visibility |
-| value | `requiredMessage` (`String`, `''`) | `requireValue` message; empty → `data-required-message` on the query (the host application compat) → `"Please select an option."` |
+| value | `requiredMessage` (`String`, `''`) | `requireValue` message; empty → `data-required-message` on the query (host compatibility) → `"Please select an option."` |
 | value | `selectedClass` (`String`, `is-selected`) | Class on the chosen option (`''` = none) |
 | value | `activeClass` (`String`, `is-active`) | Class on the keyboard-active option (`''` = none) |
 | action | `filter`, `onQueryFocus`, `onQueryKeydown`, `select`, `open`, `close`, `toggle`, `requireValue` | See below |
@@ -59,7 +59,7 @@ Hosts need a small searchable picker for a few dozen server-rendered options (e.
 - **FR-003**: No user-facing English besides the neutral fallback; all copy comes from host markup / values.
 - **FR-004**: Not built into `src/Resources/public/`; covered by Vitest (100% statements / branches / functions / lines) and `tsc`.
 
-## Differences from the host application host controller
+## Differences from the earlier host controller
 
 - Default required message is neutral (`Please select an option.`) and configurable via `requiredMessage`; `data-required-message` still works.
 - Fixes: the list no longer reopens after a selection (focus re-ran `onQueryFocus`), and the required message is no longer cleared by the focus that follows it.
