@@ -2,7 +2,7 @@
 
 **Baseline spec**: [`spec.md`](spec.md)  
 **Package**: `nowo-tech/form-kit-bundle`  
-**Last audited**: 2026-11-27  
+**Last audited**: 2026-12-30  
 **Audit command**: `find src -type f ! -name '*.test.ts' | wc -l` (109 production units; see [Coverage summary](#coverage-summary))
 
 ## Symfony config
@@ -173,7 +173,8 @@
 Co-located Vitest files are **excluded** from the inventory (test code, not shipped behaviour; they are listed only for traceability):
 `Resources/assets/src/help-modal.test.ts` (FR-ASSET-001), `Resources/assets/src/logger.test.ts` (FR-ASSET-001),
 `Resources/assets/stimulus-peers/combobox_controller.test.ts` (FR-ASSET-003), `Resources/assets/stimulus-peers/motion.test.ts` (FR-ASSET-003),
-`Resources/assets/enhancers/char-counter.test.ts` (FR-FORM-022), `Resources/assets/enhancers/script-loaded.test.ts`, `Resources/assets/src/build-info.test.ts` and `Resources/assets/src/logger-quiet.test.ts` (FR-ASSET-004).
+`Resources/assets/enhancers/char-counter.test.ts` (FR-FORM-022), `Resources/assets/enhancers/script-loaded.test.ts`, `Resources/assets/src/build-info.test.ts`, `Resources/assets/src/logger-quiet.test.ts` and
+`Resources/assets/src/logger-once.test.ts` (FR-ASSET-004).
 
 ## Translations
 
@@ -233,4 +234,4 @@ Co-located Vitest files are **excluded** from the inventory (test code, not ship
 | Twig views | 9 | 9 |
 | **Total production sources** | **109** | **109** |
 
-Excluded from the total: 8 co-located Vitest files (`*.test.ts`), so `find src -type f | wc -l` = 117 = 109 + 8.
+Excluded from the total: 9 co-located Vitest files (`*.test.ts`), so `git ls-files src | wc -l` = 118 = 109 + 9.
