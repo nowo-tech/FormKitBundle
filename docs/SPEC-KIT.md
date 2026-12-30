@@ -206,7 +206,7 @@ find src -type f ! -path '*/assets/dist/*' ! -name '*.test.ts' | wc -l
 
 The **Total production sources** row in `code-inventory.md` must match this count.
 
-In **FormKitBundle**, the baseline inventory covers **77/77** production files (80 files under `src/` minus 3 co-located `*.test.ts`) — see [`specs/001-baseline/code-inventory.md`](../specs/001-baseline/code-inventory.md).
+In **FormKitBundle**, the baseline inventory covers **109/109** production files (118 files under `src/` minus 9 co-located `*.test.ts`) — see [`specs/001-baseline/code-inventory.md`](../specs/001-baseline/code-inventory.md).
 
 ---
 

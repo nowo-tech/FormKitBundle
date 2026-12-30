@@ -1024,7 +1024,7 @@ $builder->add('translations', CollectionType::class, ['entry_type' => ArticleTra
 {{ form_row(form.translations) }}
 ```
 
-**`field_<locale>` groups** (SeoKit settings, Beacon permissions, DashboardMenu `label_<locale>`). Before — a fieldset or
+**`field_<locale>` groups** (SeoKit settings, the host application permissions, DashboardMenu `label_<locale>`). Before — a fieldset or
 row per locale:
 
 ```twig

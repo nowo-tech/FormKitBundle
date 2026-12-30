@@ -17,7 +17,7 @@ This document outlines the planned direction for Form Kit Bundle. Items are grou
   - [Generic types for common admin screens](#generic-types-for-common-admin-screens)
   - [Routed elsewhere](#routed-elsewhere)
 - [Non-goals](#non-goals)
-- [Requested for CrmKit (Beacon spec 254, 2026-11-23)](#requested-for-crmkit-beacon-spec-254-2026-11-23)
+- [Requested for CrmKit (host application spec 254, 2026-11-23)](#requested-for-crmkit-host-application-spec-254-2026-11-23)
 
 ---
 
@@ -160,9 +160,9 @@ need a script ship as an optional Stimulus peer or IIFE (the first one, `char-co
 
 If you want to influence the roadmap, open an issue or a discussion in the project repository.
 
-## Requested for CrmKit (Beacon spec 254, 2026-11-23)
+## Requested for CrmKit (host application spec 254, 2026-11-23)
 
-Beacon spec 254 "CRM HubSpot parity" (owner decision D-20261123-11) and the owner's reuse rule of 2026-11-23 ("if a
+host application spec 254 "CRM HubSpot parity" (owner decision D-20261123-11) and the owner's reuse rule of 2026-11-23 ("if a
 nowo bundle already does, or nearly does, a CRM capability, use it or extend it") send these pieces here instead of
 building CRM-only copies in CrmKitBundle. Each piece is opt-in, generic (no CRM dependency) and gets its own contract
 revision before it is built. Versions are planned next minors and move if this bundle releases something else first.

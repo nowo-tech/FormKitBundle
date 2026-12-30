@@ -4,7 +4,7 @@
 **Status**: Implemented (v2.11.0)  
 **Package**: `nowo-tech/form-kit-bundle`  
 **Configuration**: `nowo_form_kit.twig.csrf_action_form` (`bool`, default `true`)  
-**Origin**: Symfony Beacon spec 137 (FR-004, KIT-CSRF-ACTION-FORM) — host `App\Shared\Twig\CsrfActionTwigExtension::csrfActionForm()` moved to the kit.  
+**Origin**: host application spec 137 (FR-004, KIT-CSRF-ACTION-FORM) — host `App\Shared\Twig\CsrfActionTwigExtension::csrfActionForm()` moved to the kit.  
 **Baseline requirement**: FR-TWIG-002 in [`../001-baseline/spec.md`](../001-baseline/spec.md)
 
 ---

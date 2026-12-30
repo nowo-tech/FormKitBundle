@@ -181,7 +181,7 @@ composer update nowo-tech/form-kit-bundle
   `visible_when` rule on its children it returns at once and leaves the submitted data untouched.
 - If your app registers its own form type extension with an option named `visible_when`, rename it or drop it in
   favour of this one (the two normalizers would conflict).
-- Replacing a hand-written keeper (e.g. Beacon's `VisibleWhenKeeper`): set `visible_when` on the dependent fields,
+- Replacing a hand-written keeper (e.g. the host application's `VisibleWhenKeeper`): set `visible_when` on the dependent fields,
   remove the keeper's `row_attr` and `PRE_SUBMIT` registration. Differences: rules chain in any order (a dependent of
   a hidden field is hidden too), the controlling value is compared as the browser submits it (not after the type's
   transformers), a multiple choice matches when any value does, `in` values are mapped through the controlling choice list
@@ -422,7 +422,7 @@ composer update nowo-tech/form-kit-bundle
 ```
 
 - No breaking changes, no PHP / Twig / config change. The new `combobox` peer is a TypeScript source under `src/Resources/assets/stimulus-peers/`; nothing loads it unless you import it ([Usage — Combobox](USAGE.md#combobox-stimulus-peer-optional)).
-- **Replacing an app-level combobox controller** (e.g. Beacon `assets/controllers/combobox_controller.ts`): replace the host file with a re-export of the kit peer (or register the kit class under `combobox`), then delete the host test. Targets and action names are the same, so templates and form types keep working. Differences to check:
+- **Replacing an app-level combobox controller** (e.g. the host application `assets/controllers/combobox_controller.ts`): replace the host file with a re-export of the kit peer (or register the kit class under `combobox`), then delete the host test. Targets and action names are the same, so templates and form types keep working. Differences to check:
   - The default required message is now `"Please select an option."`; `data-required-message` on the query still wins, or set `data-combobox-required-message-value` on the controller element.
   - The list stays closed after a selection (the host version reopened it on the focus that followed), and `Enter` on a closed list no longer auto-picks the first option.
   - The peer adds `role` / `aria-*` attributes and ids that are missing, toggles `is-active` on the keyboard-active option and closes on outside click; E2E selectors relying on the exact markup may need an update.
@@ -496,7 +496,7 @@ php bin/console cache:clear
           unlabelled_choice_aria_label: false
   ```
 
-- **Replacing an app-level equivalent** (e.g. Beacon's `App\Shared\Form\UnlabelledChoiceAriaLabelExtension`): delete the app class and its test. Keeping both is harmless (the second extension sees the `aria-label` set by the first and does nothing) but does the work twice.
+- **Replacing an app-level equivalent** (e.g. the host application's `App\Shared\Form\UnlabelledChoiceAriaLabelExtension`): delete the app class and its test. Keeping both is harmless (the second extension sees the `aria-label` set by the first and does nothing) but does the work twice.
 
 ## To 2.7.1
 
