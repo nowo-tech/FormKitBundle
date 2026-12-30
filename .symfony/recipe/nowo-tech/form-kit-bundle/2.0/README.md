@@ -11,4 +11,4 @@ Stub for [symfony/recipes-contrib](https://github.com/symfony/recipes-contrib).
 
 ## Submitting to recipes-contrib
 
-See [docs/RECIPE.md](../../../../docs/RECIPE.md) in this repository.
+See [docs/RECIPE.md](../../../../../docs/RECIPE.md) in this repository.

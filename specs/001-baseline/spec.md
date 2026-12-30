@@ -161,7 +161,7 @@ Symfony bundle to **reduce repetitive form field options**: convention-based tra
 
 ## Success Criteria
 
-- **SC-001**: **109/109** production files mapped in [`code-inventory.md`](code-inventory.md) (`find src -type f ! -name '*.test.ts' | wc -l` = 109; the 8 co-located Vitest files are excluded).
+- **SC-001**: **109/109** production files mapped in [`code-inventory.md`](code-inventory.md) (`find src -type f ! -name '*.test.ts' | wc -l` = 109; the 9 co-located Vitest files are excluded).
 - **SC-002**: Config keys match [`docs/CONFIGURATION.md`](../../docs/CONFIGURATION.md).
 - **SC-003**: `composer qa` / CI green.
 - **SC-004**: Bound-builder helpers and `resolveFieldOptions` are covered by unit tests; conditional-field patterns are documented in [`docs/USAGE.md`](../../docs/USAGE.md) and demonstrated in demos.
